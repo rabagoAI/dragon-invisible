@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Dragón Invisible | Jesús Ortega</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;600&display=swap');
+
+        :root {
+            --fondo: #0c0505; /* Negro rojizo */
+            --dragon: #b91c1c; /* Rojo intenso */
+            --dorado: #d4af37; /* Dorado leyenda */
+            --texto: #e2e8f0;
+            --tarjeta: #1a0f0f;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* --- FONDO ANIMADO SUTIL --- */
+        .bg-dragon {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(12, 5, 5, 1)),
+                        url('https://i.postimg.cc/fbb7mpgd/dri.jpg'); /* Fondo medieval/fantasía */
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        /* --- CABECERA --- */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px solid var(--dragon);
+        }
+
+        .logo-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .logo-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 3px solid var(--dorado);
+            box-shadow: 0 0 40px rgba(185, 28, 28, 0.4);
+            object-fit: cover;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            margin: 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: -webkit-linear-gradient(var(--dorado), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            color: #ccc;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* --- BOTONES --- */
+        .btn-container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+
+        .btn {
+            padding: 15px 35px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-ivoox {
+            background: var(--dragon);
+            color: white;
+            box-shadow: 0 0 20px rgba(185, 28, 28, 0.4);
+        }
+        
+        .btn-ivoox:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(185, 28, 28, 0.7); }
+
+        .btn-cmm {
+            background: transparent;
+            border: 2px solid var(--texto);
+            color: var(--texto);
+        }
+        
+        .btn-cmm:hover { background: var(--texto); color: var(--fondo); }
+
+        /* --- SECCIÓN EPISODIOS AUTOMÁTICOS --- */
+        .episodes-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--dorado);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--tarjeta);
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-5px); border-color: var(--dragon); }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            filter: brightness(0.9);
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .date { font-size: 0.8rem; color: var(--dragon); text-transform: uppercase; margin-bottom: 10px; font-weight: bold; }
+        
+        .card h3 { 
+            margin: 0 0 15px 0; 
+            font-size: 1.1rem; 
+            color: #eee;
+            line-height: 1.4;
+        }
+
+        .play-link {
+            margin-top: auto;
+            color: var(--dorado);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .play-link:hover { color: white; }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-dragon"></div>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://i.postimg.cc/g0wD11q3/logoedi.jpg" alt="El Dragón Invisible" class="logo-img">
+        </div>
+        
+        <h1>El Dragón Invisible</h1>
+        <p class="subtitle">Periodismo, historia y misterio. Un viaje a lo desconocido con Jesús Ortega en Radio Castilla-La Mancha.</p>
+
+        <div class="btn-container">
+            <a href="https://www.ivoox.com/podcast-dragon-invisible_sq_f1310666_1.html" class="btn btn-ivoox" target="_blank">🎧 Escuchar en iVoox</a>
+            <a href="https://www.cmmedia.es/search/?q=el+dragon+invisible" class="btn btn-cmm" target="_blank">📻 Web CMM Radio</a>
+        </div>
+    </header>
+
+    <section class="episodes-section">
+        <div class="section-header">
+            <h2>Últimos Avistamientos</h2>
+            <p style="color: #888;">Los episodios más recientes capturados directamente del feed.</p>
+        </div>
+
+        <div class="grid" id="feed-container">
+            <p style="text-align: center; width: 100%; color: #888;">Buscando la señal del dragón...</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 El Dragón Invisible | Diseño conceptual para la comunidad</p>
+    </footer>
+
+    <script>
+        // RSS FEED ID: 310666 (El Dragón Invisible)
+        const RSS_URL = "https://www.ivoox.com/feed_fg_f1310666_filtro_1.xml";
+        const API_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
+
+        const container = document.getElementById('feed-container');
+
+        fetch(API_URL)
+            .then(response => response.json())
+            .then(data => {
+                if(data.status !== 'ok') { throw new Error('Error API'); }
+
+                const episodes = data.items.slice(0, 3); // Top 3 episodios
+                let html = '';
+
+                episodes.forEach(episode => {
+                    // Formatear fecha
+                    const date = new Date(episode.pubDate).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+                    // Imagen: Intentar coger la del episodio o fallback a la del podcast
+                    const img = episode.thumbnail || 'https://img1.ivoox.com/files/3/1/0/6/f1310666_1.jpg';
+
+                    html += `
+                    <div class="card">
+                        <img src="${img}" class="card-img" alt="${episode.title}">
+                        <div class="card-body">
+                            <div>
+                                <span class="date">${date}</span>
+                                <h3>${episode.title}</h3>
+                            </div>
+                            <a href="${episode.link}" target="_blank" class="play-link">▶ Reproducir ahora</a>
+                        </div>
+                    </div>
+                    `;
+                });
+                container.innerHTML = html;
+            })
+            .catch(err => {
+                console.error(err);
+                container.innerHTML = '<p style="text-align:center">No se pudo cargar el vuelo del dragón. <a href="https://www.ivoox.com/podcast-dragon-invisible_sq_f1310666_1.html" style="color:var(--dorado)">Ir a iVoox</a></p>';
+            });
+    </script>
+
+</body>
+</html>
